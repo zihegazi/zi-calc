@@ -7,13 +7,10 @@
 <meta name="description" content="Zi Calculator: آلة حاسبة شاملة ومجموعة محولات تفاعلية تعمل بالكامل داخل المتصفح — حاسبة علمية، تحويل وحدات، تحويل تواريخ (ميلادي، هجري، قبطي، عبري، صيني، إثيوبي وغيرها)، حاسبة أعمار، أدوات هندسية ورياضية، وأكثر. سريعة، بدون إنترنت، وبدون تثبيت.">
 <meta name="author" content="Zi">
 <meta name="theme-color" content="#4dd0e1">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Zi Calc">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='2' width='52' height='60' rx='9' fill='%230c0c0c'/%3E%3Crect x='6' y='2' width='52' height='60' rx='9' fill='none' stroke='%234dd0e1' stroke-width='2'/%3E%3Crect x='13' y='9' width='38' height='13' rx='3' fill='%234dd0e1'/%3E%3Cg fill='%23f2f2f2'%3E%3Ccircle cx='18' cy='30' r='3.6'/%3E%3Ccircle cx='32' cy='30' r='3.6'/%3E%3Ccircle cx='46' cy='30' r='3.6'/%3E%3Ccircle cx='18' cy='42' r='3.6'/%3E%3Ccircle cx='32' cy='42' r='3.6'/%3E%3Ccircle cx='46' cy='42' r='3.6'/%3E%3Ccircle cx='18' cy='54' r='3.6'/%3E%3Ccircle cx='32' cy='54' r='3.6'/%3E%3C/g%3E%3Ccircle cx='46' cy='54' r='3.6' fill='%237c8dff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22512%22 height=%22512%22 viewBox=%220 0 512 512%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 gradientUnits=%22userSpaceOnUse%22 x1=%22120%22 y1=%22140%22 x2=%22390%22 y2=%22360%22%3E%3Cstop offset=%220%22 stop-color=%22%234dd0e1%22/%3E%3Cstop offset=%221%22 stop-color=%22%237c8dff%22/%3E%3C/linearGradient%3E%3CradialGradient id=%22r%22 cx=%22.5%22 cy=%22.42%22 r=%22.6%22%3E%3Cstop offset=%220%22 stop-color=%22%234dd0e1%22 stop-opacity=%22.22%22/%3E%3Cstop offset=%221%22 stop-color=%22%234dd0e1%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%230c0c0c%22/%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22url%28%23r%29%22/%3E%3Cg transform=%22translate%28256 244%29 scale%281.32%29 translate%28-256 -250%29%22%3E%3Cg fill=%22none%22 stroke=%22url%28%23g%29%22 stroke-width=%2246%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M138 168H282L138 332H282%22/%3E%3Cpath d=%22M356 236V332%22/%3E%3C/g%3E%3Ccircle cx=%22356%22 cy=%22168%22 r=%2227%22 fill=%22url%28%23g%29%22/%3E%3C/g%3E%3Cg fill=%22%234dd0e1%22%3E%3Ccircle cx=%22206%22 cy=%22440%22 r=%2212%22/%3E%3Ccircle cx=%22256%22 cy=%22440%22 r=%2212%22/%3E%3Ccircle cx=%22306%22 cy=%22440%22 r=%2212%22 fill=%22%237c8dff%22/%3E%3C/g%3E%3C/svg%3E">
 <!--
   Zi Calculator — الآلة الحاسبة والمحولات
   إعداد: Zi
@@ -721,8 +718,7 @@
     padding:8px 12px;
   }
   .hint .hint-head::before{
-    content:'💡';
-    font-size:12px;
+    content:''; width:14px; height:14px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M15%2014c.2-1%20.7-1.7%201.5-2.5%201-.9%201.5-2.2%201.5-3.5A6%206%200%200%200%206%208c0%201%20.2%202.2%201.5%203.5.7.7%201.3%201.5%201.5%202.5M9%2018h6M10%2022h4%22/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M15%2014c.2-1%20.7-1.7%201.5-2.5%201-.9%201.5-2.2%201.5-3.5A6%206%200%200%200%206%208c0%201%20.2%202.2%201.5%203.5.7.7%201.3%201.5%201.5%202.5M9%2018h6M10%2022h4%22/%3E%3C/svg%3E") center/contain no-repeat;
     flex:0 0 auto;
   }
   .hint .hint-label{
@@ -910,7 +906,7 @@
     gap:8px;
   }
   .egs-settings summary::-webkit-details-marker{ display:none; }
-  .egs-settings summary::before{ content:'⚙️'; font-size:13px; }
+  .egs-settings summary::before{ content:''; display:inline-block; width:14px; height:14px; margin-inline-end:6px; vertical-align:-2px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M4%2021v-7M4%2010V3M12%2021v-9M12%208V3M20%2021v-5M20%2012V3M1%2014h6M9%208h6M17%2016h6%22/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M4%2021v-7M4%2010V3M12%2021v-9M12%208V3M20%2021v-5M20%2012V3M1%2014h6M9%208h6M17%2016h6%22/%3E%3C/svg%3E") center/contain no-repeat; }
   .egs-settings summary::after{
     content:'▸';
     margin-inline-start:auto;
@@ -1093,35 +1089,198 @@
   .bracket-add-row .schedule-toggle{ margin-top:0; }
 
 
+
+/* =====================================================================
+   Zi redesign — responsive shell (Windows / desktop + mobile), SVG icons
+   ===================================================================== */
+:root{
+  --zi-logo:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22512%22 height=%22512%22 viewBox=%220 0 512 512%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 gradientUnits=%22userSpaceOnUse%22 x1=%22120%22 y1=%22140%22 x2=%22390%22 y2=%22360%22%3E%3Cstop offset=%220%22 stop-color=%22%234dd0e1%22/%3E%3Cstop offset=%221%22 stop-color=%22%237c8dff%22/%3E%3C/linearGradient%3E%3CradialGradient id=%22r%22 cx=%22.5%22 cy=%22.42%22 r=%22.6%22%3E%3Cstop offset=%220%22 stop-color=%22%234dd0e1%22 stop-opacity=%22.22%22/%3E%3Cstop offset=%221%22 stop-color=%22%234dd0e1%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%230c0c0c%22/%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22url%28%23r%29%22/%3E%3Cg transform=%22translate%28256 244%29 scale%281.32%29 translate%28-256 -250%29%22%3E%3Cg fill=%22none%22 stroke=%22url%28%23g%29%22 stroke-width=%2246%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M138 168H282L138 332H282%22/%3E%3Cpath d=%22M356 236V332%22/%3E%3C/g%3E%3Ccircle cx=%22356%22 cy=%22168%22 r=%2227%22 fill=%22url%28%23g%29%22/%3E%3C/g%3E%3Cg fill=%22%234dd0e1%22%3E%3Ccircle cx=%22206%22 cy=%22440%22 r=%2212%22/%3E%3Ccircle cx=%22256%22 cy=%22440%22 r=%2212%22/%3E%3Ccircle cx=%22306%22 cy=%22440%22 r=%2212%22 fill=%22%237c8dff%22/%3E%3C/g%3E%3C/svg%3E");
+  --bg:#0a0b0c; --panel:#111316; --panel2:#171a1e; --panel3:#1d2126;
+  --border:#262a31; --btn:#1c2025; --btn-op:#242930;
+  --rail-w:252px; --safe-b:env(safe-area-inset-bottom,0px);
+  --grad:linear-gradient(135deg,var(--accent),var(--accent2));
+}
+html[data-theme="light"]{
+  --bg:#e9edf2; --panel:#ffffff; --panel2:#f5f7fa; --panel3:#edf0f4;
+  --border:#d8dde4; --btn:#f1f3f7; --btn-op:#e4e8ee;
+}
+html{ -webkit-text-size-adjust:100%; }
+body{
+  display:block; padding:0; min-height:100vh; min-height:100dvh;
+  font-family:system-ui,'Segoe UI Variable','Segoe UI',Tahoma,'Noto Sans Arabic',Arial,sans-serif;
+  background:var(--bg);
+}
+svg.i{ width:1.25em; height:1.25em; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; vertical-align:-.25em; }
+.copy-btn svg.i,.rate-reset svg.i,.schedule-toggle svg.i{ width:15px; height:15px; vertical-align:-3px; margin-inline-end:4px; }
+.rate-status svg.i{ width:13px; height:13px; vertical-align:-2px; }
+.fact-chip .fc-label svg.i{ width:14px; height:14px; color:var(--accent); }
+
+.app,
+.app[data-page]{
+  max-width:1280px !important; margin:0 auto; width:100%;
+  border:none; border-radius:0; box-shadow:none; overflow:visible;
+  background:var(--bg);
+  display:grid; grid-template-columns:var(--rail-w) minmax(0,1fr); grid-template-rows:auto 1fr;
+  min-height:100vh; min-height:100dvh;
+}
+.app > .page{ grid-column:2; grid-row:2; }
+.app > .section-bar{ grid-column:2; grid-row:1; }
+.app > .tabs{ display:none !important; }
+
+/* ---- brand ---- */
+.brand-mark{ width:38px; height:38px; flex:0 0 auto; border-radius:22%; background:var(--zi-logo) center/cover no-repeat; box-shadow:0 2px 10px rgba(77,208,225,.18); }
+.wordmark{ font-size:26px; font-weight:800; letter-spacing:.01em; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; line-height:1; }
+.mob-only{ display:none; }
+
+/* ---- side rail (desktop) ---- */
+.rail{
+  grid-column:1; grid-row:1 / -1; position:sticky; top:0; height:100vh; height:100dvh; align-self:start;
+  display:flex; flex-direction:column; gap:14px; padding:18px 12px 14px;
+  background:var(--panel); border-inline-end:1px solid var(--border);
+}
+.rail-brand{ display:flex; align-items:center; gap:12px; padding:4px 8px 10px; }
+.rail-brand-txt{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.rail-brand-txt small{ color:var(--sub); font-size:11.5px; line-height:1.2; }
+.rail-nav{ display:flex; flex-direction:column; gap:3px; overflow-y:auto; flex:1; }
+.rail-item{
+  position:relative; display:flex; align-items:center; gap:12px; width:100%; text-align:start;
+  padding:11px 12px; border:0; border-radius:10px; background:transparent; color:var(--text);
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer; transition:background .15s,color .15s;
+}
+.rail-item svg.i{ width:20px; height:20px; color:var(--sub); transition:color .15s; }
+.rail-item.active{ background:var(--panel3); color:var(--accent); }
+.rail-item.active svg.i{ color:var(--accent); }
+.rail-item.active::before{ content:''; position:absolute; inset-block:9px; inset-inline-start:0; width:3px; border-radius:3px; background:var(--grad); }
+.rail-foot{ display:flex; align-items:center; gap:8px; padding:8px 10px 0; font-size:11.5px; color:var(--sub); border-top:1px solid var(--border); }
+.rail-foot .dot{ width:7px; height:7px; border-radius:50%; background:#6be08a; box-shadow:0 0 8px #6be08a88; }
+
+/* ---- top bar ---- */
+.section-bar{
+  position:sticky; top:0; z-index:30; padding:14px 28px;
+  background:color-mix(in srgb,var(--bg) 82%,transparent); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-row{ align-items:center; gap:8px; }
+.section-btn{ background:none; border:none; padding:0; pointer-events:none; font-size:20px; font-weight:800; }
+.section-btn .ic{ display:inline-flex; color:var(--accent); }
+.section-btn .ic svg.i{ width:24px; height:24px; }
+.section-btn .chev{ display:none; }
+.icon-btn.compact{ width:auto; min-width:40px; height:40px; padding:0 12px; border-radius:11px; gap:8px; color:var(--text); }
+.icon-btn.compact svg.i{ width:18px; height:18px; color:var(--sub); }
+.icon-btn.compact span{ display:none; font-size:13px; }
+.icon-btn.compact:active{ transform:scale(.96); }
+
+/* ---- pages ---- */
+.page{ padding:26px 28px 40px; width:100%; max-width:900px; margin:0 auto; }
+#financePage,#egsalaryPage,#geometryPage,#electronicsPage{ max-width:1080px; }
+.tool-select,.conv-row select,.conv-row input,.fin-row input,input[type="number"],input[type="text"],input[type="date"],select{ font-family:inherit; }
+.history-panel{ border-radius:var(--radius); }
+.calc-display{ border-radius:16px; padding:20px 18px 14px; background:#050506; }
+html[data-theme="light"] .calc-display{ background:#0f1215; }
+.calc-result{ font-size:clamp(36px,6vw,54px); }
+.key{ border-radius:13px; padding:13px 0; }
+.key.eq{ background:var(--grad); }
+
+/* ---- bottom nav (mobile) ---- */
+.bottom-nav{ display:none; }
+@media (hover:hover){
+  .rail-item:hover{ background:var(--panel2); }
+  .key:hover{ filter:brightness(1.22); }
+  .icon-btn:hover{ border-color:var(--accent); }
+  .sheet-option:hover{ background:var(--panel2); }
+}
+@media (min-width:900px){
+  .icon-btn.compact span{ display:inline; }
+  .icon-btn.compact#themeToggleBtn,.icon-btn.compact#langToggleBtn{ min-width:92px; }
+  #calcPage.active{
+    display:grid; grid-template-columns:minmax(340px,500px) minmax(260px,1fr); column-gap:28px; align-items:start; max-width:1040px;
+  }
+  #calcPage.active > *{ grid-column:1; }
+  #calcPage.active > .history-panel{
+    grid-column:2; grid-row:1 / span 8; margin-top:0; padding:14px; border:1px solid var(--border); border-radius:var(--radius);
+    background:var(--panel); position:sticky; top:96px; max-height:calc(100vh - 128px); overflow:auto;
+  }
+  #calcPage .history-list{ max-height:none; }
+}
+@media (max-width:899.98px){
+  .app,.app[data-page]{ display:block; min-height:0; padding-bottom:calc(74px + var(--safe-b)); }
+  .rail{ display:none; }
+  .mob-only{ display:block; }
+  .brand-mark{ width:34px; height:34px; }
+  .section-bar{ padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px; }
+  .section-btn{ font-size:17px; flex:1; min-width:0; }
+  .icon-btn.compact{ min-width:38px; height:38px; padding:0 10px; }
+  .icon-btn.compact#themeToggleBtn span,.icon-btn.compact#langToggleBtn span{ display:none; }
+  .page{ padding:14px 14px 24px; max-width:640px; }
+  .calc-display{ padding:16px 14px 10px; }
+  .key{ padding:14px 0; font-size:22px; }
+  .key.fn{ font-size:13px; }
+  .bottom-nav{
+    display:flex; position:fixed; inset-inline:0; bottom:0; z-index:60;
+    padding:6px 8px calc(6px + var(--safe-b)); gap:2px;
+    background:color-mix(in srgb,var(--panel) 92%,transparent); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+    border-top:1px solid var(--border);
+  }
+  .bn-item{
+    flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 2px 6px;
+    border:0; border-radius:12px; background:transparent; color:var(--sub); font:inherit; font-size:10.5px; font-weight:600; cursor:pointer;
+  }
+  .bn-item span{ max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .bn-item svg.i{ width:22px; height:22px; }
+  .bn-item.active{ color:var(--accent); background:var(--panel3); }
+  /* "More" sheet becomes a bottom sheet */
+  .section-overlay{ align-items:flex-end; padding:0; }
+  .section-sheet{ max-width:none; max-height:78vh; border-radius:22px 22px 0 0; border-bottom:0; padding:8px 12px calc(14px + var(--safe-b)); animation:sheetUp .2s ease-out; }
+  @keyframes sheetUp{ from{transform:translateY(24px);opacity:0} to{transform:none;opacity:1} }
+  .sheet-handle{ display:block; width:40px; height:4px; border-radius:4px; background:var(--border); margin:4px auto 12px; }
+  #sheetOptions{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .sheet-option{ padding:13px 12px; font-size:14px; }
+}
+.sheet-option .ic{ display:inline-flex; justify-content:center; color:var(--accent); }
+.sheet-option .ic svg.i{ width:20px; height:20px; }
+@media (max-width:360px){ .bn-item{ font-size:9.5px; } }
+html[data-theme="light"] .key.fn{ color:#00796b; }
+@media (max-width:899.98px){ .history-panel{ border-radius:0; } }
+@media (prefers-reduced-motion:reduce){ *{ transition:none !important; animation:none !important; } }
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="m17 3 4 4-4 4M3 7h18M7 21l-4-4 4-4M21 17H3"/></symbol><symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/></symbol><symbol id="i-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-5M12 16V7M17 16v-8"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol><symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9ZM11 3 8 9l4 13 4-13-3-6M2 9h20"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="i-party" viewBox="0 0 24 24"><path d="m5.8 11.3 2 2.1-3.9 8.7 8.7-3.9 2.1 2M5.8 11.3 3.9 21.9M11 5l.01 0M19 5l.01 0M15 9l.01 0M20 13l.01 0"/></symbol></g></svg>
 
 <div class="app" data-page="calcPage">
+  <nav class="rail" aria-label="Tools">
+    <div class="rail-brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="rail-brand-txt"><b class="wordmark">Zi</b><small data-i18n="brandSub">Calculator &amp; Converters</small></div>
+    </div>
+    <div class="rail-nav" id="railNav"></div>
+    <div class="rail-foot"><span class="dot"></span><span data-i18n="offlineReady">Works offline</span></div>
+  </nav>
+
   <div class="section-bar">
     <div class="topbar-row">
-      <div class="section-btn" id="sectionBtn" onclick="openSectionSheet()">
-        <span class="lbl"><span class="ic" id="sectionIcon">🧮</span><span id="sectionLabel">Calculator</span></span>
-        <span class="chev">▾</span>
+      <span class="brand-mark mob-only" aria-hidden="true"></span>
+      <div class="section-btn" id="sectionBtn">
+        <span class="lbl"><span class="ic" id="sectionIcon"></span><span id="sectionLabel">Calculator</span></span>
       </div>
-      <div class="icon-btn compact" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle theme">🌙 <span id="themeLabel">Dark</span></div>
-      <div class="icon-btn compact" id="langToggleBtn" onclick="toggleLanguage()" title="Toggle language / تبديل اللغة">🌐 <span id="langLabel">EN</span></div>
-      <div class="icon-btn compact" onclick="resetAppData()" title="Reset app data">🗑️</div>
-      <div class="icon-btn compact" onclick="exportHistoryFile()" title="Save history to file">💾</div>
+      <div class="icon-btn compact" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle theme"></div>
+      <div class="icon-btn compact" id="langToggleBtn" onclick="toggleLanguage()" title="Toggle language / تبديل اللغة"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg> <span id="langLabel">EN</span></div>
+      <div class="icon-btn compact" onclick="resetAppData()" title="Reset app data"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></div>
+      <div class="icon-btn compact" onclick="exportHistoryFile()" title="Save history to file"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></div>
     </div>
   </div>
 
   <!-- hidden tab list kept for logic compatibility -->
   <div class="tabs" style="display:none;">
-    <div class="tab active" data-page="calcPage" data-icon="🧮">Calculator</div>
-    <div class="tab" data-page="convPage" data-icon="🔁">Unit Converter</div>
-    <div class="tab" data-page="currencyPage" data-icon="💱">Currency</div>
-    <div class="tab" data-page="datePage" data-icon="📅">Date Tools</div>
-    <div class="tab" data-page="numPage" data-icon="🔢">Number Tools</div>
-    <div class="tab" data-page="financePage" data-icon="💰">Finance</div>
-    <div class="tab" data-page="egsalaryPage" data-icon="🧾">Egypt Salary</div>
-    <div class="tab" data-page="geometryPage" data-icon="📐">Geometry</div>
-    <div class="tab" data-page="electronicsPage" data-icon="🔌">Electronics</div>
+    <div class="tab active" data-page="calcPage" data-icon="calc">Calculator</div>
+    <div class="tab" data-page="convPage" data-icon="swap">Unit Converter</div>
+    <div class="tab" data-page="currencyPage" data-icon="cash">Currency</div>
+    <div class="tab" data-page="datePage" data-icon="calendar">Date Tools</div>
+    <div class="tab" data-page="numPage" data-icon="hash">Number Tools</div>
+    <div class="tab" data-page="financePage" data-icon="wallet">Finance</div>
+    <div class="tab" data-page="egsalaryPage" data-icon="receipt">Egypt Salary</div>
+    <div class="tab" data-page="geometryPage" data-icon="shapes">Geometry</div>
+    <div class="tab" data-page="electronicsPage" data-icon="zap">Electronics</div>
   </div>
 
   <div class="section-overlay" id="sectionOverlay" onclick="if(event.target===this) closeSectionSheet()">
@@ -1341,7 +1500,7 @@
         <div class="big">—</div>
         <div class="small">Pick two dates to see the difference.</div>
       </div>
-      <button class="copy-btn" onclick="copyBox('diffResult', this)">📋 Copy Result</button>
+      <button class="copy-btn" onclick="copyBox('diffResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
     </div>
 
     <!-- Calendar Converter -->
@@ -1396,7 +1555,7 @@
         <div class="small">Pick a birth date.</div>
       </div>
       <div class="fact-grid" id="ageFacts" style="display:none;"></div>
-      <button class="copy-btn" onclick="copyBox('ageResult', this)">📋 Copy Result</button>
+      <button class="copy-btn" onclick="copyBox('ageResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
     </div>
 
     <!-- Add / Subtract from a Date -->
@@ -1431,7 +1590,7 @@
         <div class="big">—</div>
         <div class="small">Pick a date and an amount.</div>
       </div>
-      <button class="copy-btn" onclick="copyBox('addDateResult', this)">📋 Copy Result</button>
+      <button class="copy-btn" onclick="copyBox('addDateResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
     </div>
 
     <!-- Day of the Week Finder -->
@@ -1444,7 +1603,7 @@
         <div class="big">—</div>
         <div class="small">Pick a date.</div>
       </div>
-      <button class="copy-btn" onclick="copyBox('dowResult', this)">📋 Copy Result</button>
+      <button class="copy-btn" onclick="copyBox('dowResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
     </div>
 
     <div class="history-panel">
@@ -1532,7 +1691,7 @@
         <div class="big">—</div>
         <div class="small">Enter values to calculate.</div>
       </div>
-      <button class="copy-btn" onclick="copyBox('pctResult', this)">📋 Copy Result</button>
+      <button class="copy-btn" onclick="copyBox('pctResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
     </div>
 
     <!-- GCD & LCM -->
@@ -1545,7 +1704,7 @@
         <div class="big">—</div>
         <div class="small">Enter two or more positive whole numbers.</div>
       </div>
-      <button class="copy-btn" onclick="copyBox('gcdResult', this)">📋 Copy Result</button>
+      <button class="copy-btn" onclick="copyBox('gcdResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
     </div>
 
     <!-- Prime checker / factorization -->
@@ -1558,7 +1717,7 @@
         <div class="big">—</div>
         <div class="small">Enter a positive whole number.</div>
       </div>
-      <button class="copy-btn" onclick="copyBox('primeResult', this)">📋 Copy Result</button>
+      <button class="copy-btn" onclick="copyBox('primeResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
     </div>
 
     <!-- Random number generator -->
@@ -1580,12 +1739,12 @@
       <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--sub); margin-bottom:10px;">
         <input type="checkbox" id="randUnique" style="width:16px; height:16px;"> <span data-ar="بدون تكرار" data-en="No repeats">No repeats</span>
       </label>
-      <button class="rate-reset" onclick="generateRandom()">🎲 Generate</button>
+      <button class="rate-reset" onclick="generateRandom()"><svg class="i" aria-hidden="true"><use href="#i-dice"/></svg> Generate</button>
       <div class="result-box" id="randomResult" style="margin-top:8px;">
         <div class="big">—</div>
         <div class="small">Tap Generate.</div>
       </div>
-      <button class="copy-btn" onclick="copyBox('randomResult', this)">📋 Copy Result</button>
+      <button class="copy-btn" onclick="copyBox('randomResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
     </div>
 
     <div class="history-panel">
@@ -1667,7 +1826,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('compoundResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('compoundResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">Future value = principal compounded at the given rate/frequency, plus the future value of any regular contribution added at the end of each period.</div>
         </div>
       </div>
@@ -1695,7 +1854,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('simpleResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('simpleResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">Simple interest = Principal × Rate × Time. No compounding — interest is only ever earned on the original principal.</div>
         </div>
       </div>
@@ -1726,7 +1885,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('earResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('earResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">EAR = (1 + nominal/n)ⁿ − 1. Shows the true yearly cost/return once compounding is accounted for, plus the continuous-compounding limit (eʳ − 1).</div>
         </div>
       </div>
@@ -1769,7 +1928,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('annuityResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('annuityResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">Present Value = what this stream of payments is worth today. Future Value = what it grows to after the last payment.</div>
         </div>
       </div>
@@ -1805,9 +1964,9 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('loanResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('loanResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">Standard amortizing loan formula (fixed payment, declining balance).</div>
-          <button class="schedule-toggle" onclick="toggleSchedule('loanScheduleWrap', this)">📊 Show / Hide Full Amortization Schedule</button>
+          <button class="schedule-toggle" onclick="toggleSchedule('loanScheduleWrap', this)"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg> Show / Hide Full Amortization Schedule</button>
           <div class="schedule-wrap" id="loanScheduleWrap" style="display:none;">
             <table class="schedule-table" id="loanScheduleTable"></table>
           </div>
@@ -1845,7 +2004,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('depreciationResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('depreciationResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">Full year-by-year depreciation schedule and remaining book value, shown below.</div>
           <div class="schedule-wrap"><table class="schedule-table" id="depreciationScheduleTable"></table></div>
         </div>
@@ -1878,7 +2037,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('installmentResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('installmentResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">Simple flat calculation: (Price − Down payment) plus the fee % on that remaining balance, split evenly across the installments. Not compound interest — check the exact terms with the seller.</div>
         </div>
       </div>
@@ -1906,7 +2065,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('npvResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('npvResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">NPV discounts every future cash inflow back to today at your rate and subtracts the initial investment. IRR is the discount rate that makes NPV exactly zero (found by iterative search) — a project is generally attractive when IRR exceeds your discount rate.</div>
           <div class="schedule-wrap"><table class="schedule-table" id="npvScheduleTable"></table></div>
         </div>
@@ -1935,7 +2094,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('roiResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('roiResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">ROI = (Final − Initial) ÷ Initial. Annualized (CAGR) spreads that same total return evenly across the holding period, so it's comparable across investments of different lengths.</div>
         </div>
       </div>
@@ -1963,7 +2122,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('breakevenResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('breakevenResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">Break-even units = Fixed Costs ÷ Contribution Margin per unit (Price − Variable Cost). Below this volume you're operating at a loss; above it, every extra unit adds pure profit equal to the contribution margin.</div>
         </div>
       </div>
@@ -1991,7 +2150,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('vatResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('vatResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
         </div>
       </div>
     </div>
@@ -2014,7 +2173,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('marginResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('marginResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">Margin = profit ÷ selling price. Markup = profit ÷ cost. Both describe the same profit from different baselines.</div>
         </div>
       </div>
@@ -2052,7 +2211,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('salaryResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('salaryResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">Assumes 52 weeks/year and a 4.33-week average month.</div>
         </div>
       </div>
@@ -2072,7 +2231,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('rule72Result', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('rule72Result', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">Rule of 72 is a quick approximation for how long it takes an amount to double at a fixed annual rate. The exact figure (using logarithms) is shown alongside it.</div>
         </div>
       </div>
@@ -2100,7 +2259,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('cagrResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('cagrResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">CAGR = (Final ÷ Initial)^(1/years) − 1 — the constant annual growth rate that would take the initial value to the final value over the period.</div>
         </div>
       </div>
@@ -2124,7 +2283,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('paybackResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('paybackResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">Payback period = Initial investment ÷ Annual cash flow, assuming a steady (equal) cash flow each year.</div>
         </div>
       </div>
@@ -2152,7 +2311,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('discountResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('discountResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">Discounts stack multiplicatively (a 25% then 10% discount is not 35% off) — leave the extra discount at 0 for a single discount.</div>
         </div>
       </div>
@@ -2176,7 +2335,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('zakatResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('zakatResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">Zakat is due at 2.5% of total zakatable wealth once it reaches the Nisab threshold and a full lunar year has passed on it. This is a simplified calculation for personal use — consult a scholar for your specific situation (agricultural produce, livestock, and mixed assets follow different rules).</div>
         </div>
       </div>
@@ -2211,7 +2370,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('inflationResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('inflationResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint">"Today's amount → Future" shows how much you'd need in the future to match today's purchasing power. "Future → Today's equivalent" discounts a future amount back to what it's really worth in today's money.</div>
         </div>
       </div>
@@ -2263,7 +2422,7 @@
           <div class="big">—</div>
           <div class="small" data-ar="أدخل قيم الراتب." data-en="Enter the salary values.">Enter the salary values.</div>
         </div>
-        <button class="copy-btn" onclick="copyBox('egsResult', this)">📋 Copy Result</button>
+        <button class="copy-btn" onclick="copyBox('egsResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
         <div class="hint" data-ar="حاسبة قابلة للتخصيص بالكامل لصافي الراتب في مصر — عدّل حد الإعفاء الشخصي، ونسب ومبالغ شرائح ضريبة الدخل، ونسب/حدود التأمينات الاجتماعية والتأمين الصحي الشامل لتطابق حالتك أو أي تحديث تشريعي جديد، واضغط &quot;استعادة الإعدادات الافتراضية&quot; للرجوع للقيم الأصلية في أي وقت. القيم الافتراضية مبنية على قانون الضريبة على الدخل رقم 7 لسنة 2024 (إعفاء شخصي سنوي 20,000 جنيه، شرائح تصاعدية من 0% حتى 27.5%)، وقانون التأمينات الاجتماعية 148 لسنة 2019 (10% تأمين أساسي على الموظف، 18.75% حصة صاحب العمل)، وقانون التأمين الصحي الشامل رقم 2 لسنة 2018 (1% إضافية على الموظف عن نفسه، +3% عن كل زوجة غير عاملة، +1% عن كل ابن/معال — الإجمالي المعتاد &quot;11%&quot; هو 10%+1% — وصاحب العمل يتحمل بالمقابل 18.75% تأمينات اجتماعية + 3% تأمين صحي شامل، وهما نسبتان منفصلتان تمامًا يمكن تعديل كل منهما على حدة). تقدير مبسط لا يراعي تآكل الشرائح تلقائيًا للدخول المرتفعة جدًا — يمكنك تعديل الشرائح يدويًا لتغطية أي حالة خاصة بك." data-en="Fully customizable calculator for Egyptian take-home pay — adjust the personal exemption, the income-tax bracket rates and amounts, and the social/health insurance rates and limits to match your case or any new legislation, and press &quot;Restore defaults&quot; to go back to the original values at any time. The defaults are based on Income Tax Law No. 7 of 2024 (annual personal exemption EGP 20,000, progressive brackets from 0% up to 27.5%), Social Insurance Law No. 148 of 2019 (10% base insurance on the employee, 18.75% employer share), and Comprehensive Health Insurance Law No. 2 of 2018 (an extra 1% on the employee for themselves, +3% per non-working wife, +1% per child/dependent — the commonly quoted &quot;11%&quot; is 10%+1% — and the employer separately covers 18.75% social insurance + 3% health insurance, two fully independent rates you can adjust separately). Simplified estimate for personal use — it doesn't automatically taper brackets for very high incomes; you can edit the brackets manually to cover your specific case.">Fully customizable calculator for Egyptian take-home pay — adjust the personal exemption, the income-tax bracket rates and amounts, and the social/health insurance rates and limits to match your case or any new legislation, and press "Restore defaults" to go back to the original values at any time. The defaults are based on Income Tax Law No. 7 of 2024 (annual personal exemption EGP 20,000, progressive brackets from 0% up to 27.5%), Social Insurance Law No. 148 of 2019 (10% base insurance on the employee, 18.75% employer share), and Comprehensive Health Insurance Law No. 2 of 2018 (an extra 1% on the employee for themselves, +3% per non-working wife, +1% per child/dependent — the commonly quoted "11%" is 10%+1% — and the employer separately covers 18.75% social insurance + 3% health insurance, two fully independent rates you can adjust separately). Simplified estimate for personal use — it doesn't automatically taper brackets for very high incomes; you can edit the brackets manually to cover your specific case.</div>
       </div>
     </div>
@@ -2298,7 +2457,7 @@
           <div class="big">—</div>
           <div class="small" data-ar="أدخل الصافي المطلوب." data-en="Enter the desired net.">Enter the desired net.</div>
         </div>
-        <button class="copy-btn" onclick="copyBox('egsRevResult', this)">📋 Copy Result</button>
+        <button class="copy-btn" onclick="copyBox('egsRevResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
         <div class="hint" data-ar="أدخل الصافي اللي عايزه يوصلك فعليًا، والبدلات المعفاة والخصومات الإضافية، وهيحسبلك الراتب الأساسي وإجمالي الراتب اللازمين للوصول لهذا الصافي بالظبط — باستخدام نفس إعدادات القانون والشرائح المحددة تحت." data-en="Enter the net you actually want to take home, plus any exempt allowances and extra deductions, and it back-solves the base salary and gross needed to hit that exact net — using the same law settings and brackets below.">Enter the net you actually want to take home, plus any exempt allowances and extra deductions, and it back-solves the base salary and gross needed to hit that exact net — using the same law settings and brackets below.</div>
       </div>
     </div>
@@ -2779,7 +2938,7 @@
           <div class="big">—</div>
           <div class="small">Enter values to calculate.</div>
         </div>
-        <button class="copy-btn" onclick="copyBox('geoResult', this)">📋 Copy Result</button>
+        <button class="copy-btn" onclick="copyBox('geoResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
         <div class="hint">Use the same unit for every field — the result carries that unit (e.g. cm → area in cm², volume in cm³).</div>
       </div>
     </div>
@@ -2829,7 +2988,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('ohmResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('ohmResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint" data-ar="V = I × R، و P = V × I. اختر القيمة المطلوب حسابها، وأدخل القيمتين الأُخريين." data-en="V = I × R, and P = V × I. Pick which quantity to solve for, then enter the other two.">V = I × R, and P = V × I. Pick which quantity to solve for, then enter the other two.</div>
         </div>
       </div>
@@ -2884,7 +3043,7 @@
             <div class="big">—</div>
             <div class="small">Choose the band colors to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('resistorResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('resistorResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint" data-ar="4 حلقات: رقمان + مضاعِف + تفاوت. 5-6 حلقات: ثلاثة أرقام معنوية لدقة أعلى، والحلقة السادسة معامل تغيّر المقاومة مع الحرارة (ppm/°C)." data-en="4 bands: two digits + multiplier + tolerance. 5–6 bands: three significant digits for more precision, and the 6th band is the temperature coefficient (ppm/°C).">4 bands: two digits + multiplier + tolerance. 5–6 bands: three significant digits for more precision, and the 6th band is the temperature coefficient (ppm/°C).</div>
         </div>
       </div>
@@ -2913,7 +3072,7 @@
             <div class="big">—</div>
             <div class="small">Enter values to calculate.</div>
           </div>
-          <button class="copy-btn" onclick="copyBox('vdResult', this)">📋 Copy Result</button>
+          <button class="copy-btn" onclick="copyBox('vdResult', this)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copy Result</button>
           <div class="hint" data-ar="Vout = Vin × R2 ÷ (R1 + R2)، بافتراض عدم سحب تيار من نقطة الخرج (مقسّم بلا حِمل). أي حِمل مُوصَّل على التوازي مع R2 سيخفّض Vout الفعلي." data-en="Vout = Vin × R2 ÷ (R1 + R2), assuming no current is drawn from the output (unloaded divider). Any load wired in parallel with R2 will pull the real Vout lower.">Vout = Vin × R2 ÷ (R1 + R2), assuming no current is drawn from the output (unloaded divider). Any load wired in parallel with R2 will pull the real Vout lower.</div>
         </div>
       </div>
@@ -2929,11 +3088,50 @@
   </div>
 </div>
 
+<nav class="bottom-nav" id="bottomNav" aria-label="Tools"></nav>
+
 <script>
+/* ============ ICONS / NAV ============ */
+function zIcon(n){ return '<svg class="i" aria-hidden="true"><use href="#i-'+n+'"/></svg>'; }
+function syncNav(){
+  var cur = document.querySelector('.tab.active'); if(!cur) return;
+  document.querySelectorAll('[data-nav-page]').forEach(function(b){ b.classList.toggle('active', b.dataset.navPage===cur.dataset.page); });
+  var more = document.getElementById('bnMore');
+  if(more) more.classList.toggle('active', !document.querySelector('.bn-item.active[data-nav-page]'));
+}
+var BN_LABELS = {convPage:{en:'Units',ar:'الوحدات'}, currencyPage:{en:'Currency',ar:'العملات'}, datePage:{en:'Dates',ar:'التواريخ'}, calcPage:{en:'Calc',ar:'الحاسبة'}};
+function buildNav(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var rail = document.getElementById('railNav'), bn = document.getElementById('bottomNav');
+  if(!rail || !bn) return;
+  rail.innerHTML = ''; bn.innerHTML = '';
+  tabs.forEach(function(t,idx){
+    var b = document.createElement('button');
+    b.className = 'rail-item'; b.dataset.navPage = t.dataset.page;
+    b.innerHTML = zIcon(t.dataset.icon)+'<span>'+tabLabel(t)+'</span>';
+    b.addEventListener('click', function(){ selectTab(t); });
+    rail.appendChild(b);
+    if(idx<4){
+      var c = document.createElement('button');
+      c.className = 'bn-item'; c.dataset.navPage = t.dataset.page;
+      c.innerHTML = zIcon(t.dataset.icon)+'<span>'+(BN_LABELS[t.dataset.page]?BN_LABELS[t.dataset.page][appLang]:tabLabel(t))+'</span>';
+      c.addEventListener('click', function(){ selectTab(t); });
+      bn.appendChild(c);
+    }
+  });
+  var m = document.createElement('button');
+  m.className = 'bn-item'; m.id = 'bnMore';
+  m.innerHTML = zIcon('grid')+'<span>'+(appLang==='ar'?'المزيد':'More')+'</span>';
+  m.addEventListener('click', openSectionSheet);
+  bn.appendChild(m);
+  syncNav();
+}
+
 /* ============ THEME ============ */
 function applyTheme(t){
   document.documentElement.setAttribute('data-theme', t);
-  document.getElementById('themeToggleBtn').innerHTML = t==='light' ? '☀️ <span id="themeLabel">Light</span>' : '🌙 <span id="themeLabel">Dark</span>';
+  document.getElementById('themeToggleBtn').innerHTML = t==='light' ? zIcon('sun')+' <span id="themeLabel">Light</span>' : zIcon('moon')+' <span id="themeLabel">Dark</span>';
+  var tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.setAttribute('content', t==='light' ? '#0097a7' : '#0c0c0c');
   try{ localStorage.setItem('calc_theme', t); }catch(e){}
 }
 function toggleTheme(){
@@ -2968,6 +3166,8 @@ const TAB_LABELS = {
 };
 const I18N = {
   sheetTitle:   {en:'Choose a tool', ar:'اختر أداة'},
+  brandSub:     {en:'Calculator & Converters', ar:'الحاسبة والمحولات'},
+  offlineReady: {en:'Works offline', ar:'يعمل بدون إنترنت'},
   historyLabel: {en:'History', ar:'السجل'},
   historyClear: {en:'Clear', ar:'مسح'},
   historyEmpty: {en:'No calculations yet.', ar:'لا توجد عمليات بعد.'},
@@ -2985,7 +3185,7 @@ function i18nText(key){
 function renderTabsUI(){
   const activeTab = document.querySelector('.tab.active') || document.querySelector('.tab');
   if(!activeTab) return;
-  document.getElementById('sectionIcon').textContent = activeTab.dataset.icon || '';
+  document.getElementById('sectionIcon').innerHTML = zIcon(activeTab.dataset.icon);
   document.getElementById('sectionLabel').textContent = tabLabel(activeTab);
   const sheetOptions = document.getElementById('sheetOptions');
   sheetOptions.innerHTML = '';
@@ -2993,13 +3193,14 @@ function renderTabsUI(){
     const opt = document.createElement('div');
     opt.className = 'sheet-option' + (tab.classList.contains('active') ? ' active' : '');
     opt.dataset.page = tab.dataset.page;
-    opt.innerHTML = `<span class="ic">${tab.dataset.icon || ''}</span><span>${tabLabel(tab)}</span>`;
+    opt.innerHTML = `<span class="ic">${zIcon(tab.dataset.icon)}</span><span>${tabLabel(tab)}</span>`;
     opt.addEventListener('click', ()=>{
       selectTab(tab);
       closeSectionSheet();
     });
     sheetOptions.appendChild(opt);
   });
+  buildNav();
 }
 function tabLabel(tab){
   return TAB_LABELS[tab.dataset.page] ? TAB_LABELS[tab.dataset.page][appLang] : tab.textContent;
@@ -3033,10 +3234,10 @@ function toggleLanguage(){
 /* ============ COPY TO CLIPBOARD ============ */
 function copyResult(text, btn){
   const doCopyFeedback = ()=>{
-    const original = btn.textContent;
-    btn.textContent = '✓ Copied';
+    const original = btn.innerHTML;
+    btn.innerHTML = zIcon('check')+' Copied';
     btn.classList.add('copied');
-    setTimeout(()=>{ btn.textContent = original; btn.classList.remove('copied'); }, 1200);
+    setTimeout(()=>{ btn.innerHTML = original; btn.classList.remove('copied'); }, 1200);
   };
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(doCopyFeedback).catch(()=>fallbackCopy(text, doCopyFeedback));
@@ -3097,12 +3298,14 @@ function selectTab(tab){
   document.getElementById(tab.dataset.page).classList.add('active');
   document.querySelector('.app').dataset.page = tab.dataset.page;
 
-  document.getElementById('sectionIcon').textContent = tab.dataset.icon || '';
+  document.getElementById('sectionIcon').innerHTML = zIcon(tab.dataset.icon);
   document.getElementById('sectionLabel').textContent = tabLabel(tab);
 
   document.querySelectorAll('.sheet-option').forEach(o=>{
     o.classList.toggle('active', o.dataset.page === tab.dataset.page);
   });
+  syncNav();
+  try{ window.scrollTo(0,0); }catch(e){}
   try{ localStorage.setItem('calc_lastPage', tab.dataset.page); }catch(e){}
 }
 
@@ -3807,13 +4010,13 @@ function showRateStatus(ts, isFresh){
   const dateStr = formatRateDate(ts);
   if(isFresh){
     el.classList.remove('stale');
-    el.innerHTML = appLang === 'ar' ? ('🔄 آخر تحديث: ' + dateStr) : ('🔄 Updated: ' + dateStr);
+    el.innerHTML = appLang === 'ar' ? (zIcon('refresh') + ' آخر تحديث: ' + dateStr) : (zIcon('refresh') + ' Updated: ' + dateStr);
   } else if(dateStr){
     el.classList.add('stale');
-    el.innerHTML = appLang === 'ar' ? ('⚠️ غير متصل — آخر أسعار محفوظة من ' + dateStr) : ('⚠️ Offline — rates from ' + dateStr);
+    el.innerHTML = appLang === 'ar' ? (zIcon('alert') + ' غير متصل — آخر أسعار محفوظة من ' + dateStr) : (zIcon('alert') + ' Offline — rates from ' + dateStr);
   } else {
     el.classList.add('stale');
-    el.innerHTML = appLang === 'ar' ? '⚠️ غير متصل — أسعار افتراضية مدمجة' : '⚠️ Offline — using built-in default rates';
+    el.innerHTML = appLang === 'ar' ? zIcon('alert') + ' غير متصل — أسعار افتراضية مدمجة' : zIcon('alert') + ' Offline — using built-in default rates';
   }
 }
 
@@ -3912,18 +4115,18 @@ const AR_WEEKDAYS = ['الأحد','الاثنين','الثلاثاء','الأر�
 
 function getWesternZodiac(month, day){ // month: 1-12
   const z = [
-    {en:'Capricorn', ar:'الجدي', sym:'♑', from:[12,22], to:[1,19]},
-    {en:'Aquarius', ar:'الدلو', sym:'♒', from:[1,20], to:[2,18]},
-    {en:'Pisces', ar:'الحوت', sym:'♓', from:[2,19], to:[3,20]},
-    {en:'Aries', ar:'الحمل', sym:'♈', from:[3,21], to:[4,19]},
-    {en:'Taurus', ar:'الثور', sym:'♉', from:[4,20], to:[5,20]},
-    {en:'Gemini', ar:'الجوزاء', sym:'♊', from:[5,21], to:[6,20]},
-    {en:'Cancer', ar:'السرطان', sym:'♋', from:[6,21], to:[7,22]},
-    {en:'Leo', ar:'الأسد', sym:'♌', from:[7,23], to:[8,22]},
-    {en:'Virgo', ar:'العذراء', sym:'♍', from:[8,23], to:[9,22]},
-    {en:'Libra', ar:'الميزان', sym:'♎', from:[9,23], to:[10,22]},
-    {en:'Scorpio', ar:'العقرب', sym:'♏', from:[10,23], to:[11,21]},
-    {en:'Sagittarius', ar:'القوس', sym:'♐', from:[11,22], to:[12,21]}
+    {en:'Capricorn', ar:'الجدي', sym:'♑\uFE0E', from:[12,22], to:[1,19]},
+    {en:'Aquarius', ar:'الدلو', sym:'♒\uFE0E', from:[1,20], to:[2,18]},
+    {en:'Pisces', ar:'الحوت', sym:'♓\uFE0E', from:[2,19], to:[3,20]},
+    {en:'Aries', ar:'الحمل', sym:'♈\uFE0E', from:[3,21], to:[4,19]},
+    {en:'Taurus', ar:'الثور', sym:'♉\uFE0E', from:[4,20], to:[5,20]},
+    {en:'Gemini', ar:'الجوزاء', sym:'♊\uFE0E', from:[5,21], to:[6,20]},
+    {en:'Cancer', ar:'السرطان', sym:'♋\uFE0E', from:[6,21], to:[7,22]},
+    {en:'Leo', ar:'الأسد', sym:'♌\uFE0E', from:[7,23], to:[8,22]},
+    {en:'Virgo', ar:'العذراء', sym:'♍\uFE0E', from:[8,23], to:[9,22]},
+    {en:'Libra', ar:'الميزان', sym:'♎\uFE0E', from:[9,23], to:[10,22]},
+    {en:'Scorpio', ar:'العقرب', sym:'♏\uFE0E', from:[10,23], to:[11,21]},
+    {en:'Sagittarius', ar:'القوس', sym:'♐\uFE0E', from:[11,22], to:[12,21]}
   ];
   for(const s of z){
     const [fm,fd] = s.from, [tm,td] = s.to;
@@ -3981,7 +4184,7 @@ function buildAgeFacts(birth){
 
   const chip = (icon, label, ar, value, sub) => `
     <div class="fact-chip">
-      <div class="fc-label" data-ar="${icon} ${ar}" data-en="${icon} ${label}">${icon} ${appLang==='ar' ? ar : label}</div>
+      <div class="fc-label">${icon.indexOf('i-')===0 ? zIcon(icon.slice(2)) : icon+'\uFE0E'}<span data-ar="${ar}" data-en="${label}">${appLang==='ar' ? ar : label}</span></div>
       <div class="fc-value">${value}</div>
       ${sub ? `<div class="fc-sub">${sub}</div>` : ''}
     </div>`;
@@ -3989,11 +4192,11 @@ function buildAgeFacts(birth){
   const wrap = document.getElementById('ageFacts');
   wrap.style.display = 'grid';
   wrap.innerHTML =
-    chip('📅', 'Born on a', 'يوم الميلاد', weekdayEn, weekday) +
+    chip('i-calendar', 'Born on a', 'يوم الميلاد', weekdayEn, weekday) +
     chip(z.sym, 'Zodiac Sign', 'البرج الغربي', z.en, z.ar) +
-    chip('🐉', 'Chinese Zodiac', 'البرج الصيني', cz.animal.en, cz.element.en + ' ' + cz.animal.ar) +
-    chip('💎', 'Birthstone', 'حجر الميلاد', stone.en, stone.ar) +
-    chip('👥', 'Generation', 'الجيل', gen.en, gen.ar);
+    chip('i-star', 'Chinese Zodiac', 'البرج الصيني', cz.animal.en, cz.element.en + ' ' + cz.animal.ar) +
+    chip('i-gem', 'Birthstone', 'حجر الميلاد', stone.en, stone.ar) +
+    chip('i-users', 'Generation', 'الجيل', gen.en, gen.ar);
 }
 
 function calcAge(){
@@ -4036,7 +4239,7 @@ function calcAge(){
       Total days lived: ${totalDays.toLocaleString()}<br>
       = Total weeks: ${Math.floor(totalDays/7).toLocaleString()}<br>
       = Total hours: ${(totalDays*24).toLocaleString()}<br>
-      = Days until next birthday: ${daysToNextBday===0 ? "Today! 🎉" : daysToNextBday.toLocaleString()}
+      = Days until next birthday: ${daysToNextBday===0 ? "Today!" : daysToNextBday.toLocaleString()}
     </div>
   `;
   buildAgeFacts(birth);
@@ -6224,6 +6427,44 @@ document.querySelectorAll('.hint').forEach(function(h){
    only genuine user-triggered calculations get written to history. */
 __histReady = true;
 
+</script>
+<script>
+/* ============ PWA: manifest + icons generated from the Zi logo (no external files) ============ */
+(function(){
+  try{
+    if(!/^https?:$/.test(location.protocol)) return;
+    var src = document.querySelector('link[rel="icon"]'); if(!src) return;
+    var img = new Image();
+    img.onload = function(){
+      function png(size, pad, bg){
+        var c = document.createElement('canvas'); c.width = c.height = size;
+        var x = c.getContext('2d');
+        if(bg){ x.fillStyle = bg; x.fillRect(0,0,size,size); }
+        x.drawImage(img, size*pad, size*pad, size*(1-2*pad), size*(1-2*pad));
+        return c.toDataURL('image/png');
+      }
+      var base = location.href.split('#')[0].split('?')[0];
+      var scope = base.replace(/[^\/]*$/, '');
+      var manifest = {
+        id: scope, name: 'Zi Calculator', short_name: 'Zi Calc',
+        description: 'Zi — Calculator & Converters', lang: 'ar',
+        start_url: base, scope: scope, display: 'standalone',
+        background_color: '#0c0c0c', theme_color: '#0c0c0c',
+        icons: [
+          {src: png(192,0),  sizes:'192x192', type:'image/png', purpose:'any'},
+          {src: png(512,0),  sizes:'512x512', type:'image/png', purpose:'any'},
+          {src: png(512,.1,'#0c0c0c'), sizes:'512x512', type:'image/png', purpose:'maskable'}
+        ]
+      };
+      var l = document.createElement('link'); l.rel = 'manifest';
+      l.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'}));
+      document.head.appendChild(l);
+      var a = document.createElement('link'); a.rel = 'apple-touch-icon'; a.href = png(180,0);
+      document.head.appendChild(a);
+    };
+    img.src = src.href;
+  }catch(e){}
+})();
 </script>
 <script>
 if('serviceWorker' in navigator && location.protocol !== 'file:'){
