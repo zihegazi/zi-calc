@@ -1,4 +1,4 @@
-const CACHE = 'zi-calc-v2';
+const CACHE = 'zi-calc-v3';
 const ASSETS = ['./', './index.html'];
 
 self.addEventListener('install', e => {
