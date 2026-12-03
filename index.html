@@ -1153,8 +1153,6 @@ svg.i{ width:1.25em; height:1.25em; flex:0 0 auto; fill:none; stroke:currentColo
 .rail-item.active{ background:var(--panel3); color:var(--accent); }
 .rail-item.active svg.i{ color:var(--accent); }
 .rail-item.active::before{ content:''; position:absolute; inset-block:9px; inset-inline-start:0; width:3px; border-radius:3px; background:var(--grad); }
-.rail-foot{ display:flex; align-items:center; gap:8px; padding:8px 10px 0; font-size:11.5px; color:var(--sub); border-top:1px solid var(--border); }
-.rail-foot .dot{ width:7px; height:7px; border-radius:50%; background:#6be08a; box-shadow:0 0 8px #6be08a88; }
 
 /* ---- top bar ---- */
 .section-bar{
@@ -1183,8 +1181,6 @@ html[data-theme="light"] .calc-display{ background:#0f1215; }
 .key{ border-radius:13px; padding:13px 0; }
 .key.eq{ background:var(--grad); }
 
-/* ---- bottom nav (mobile) ---- */
-.bottom-nav{ display:none; }
 @media (hover:hover){
   .rail-item:hover{ background:var(--panel2); }
   .key:hover{ filter:brightness(1.22); }
@@ -1204,48 +1200,6 @@ html[data-theme="light"] .calc-display{ background:#0f1215; }
   }
   #calcPage .history-list{ max-height:none; }
 }
-@media (max-width:899.98px){
-  .app,.app[data-page]{ display:block; min-height:0; padding-bottom:calc(74px + var(--safe-b)); }
-  .rail{ display:none; }
-  .mob-only{ display:block; }
-  .brand-mark{ width:34px; height:34px; }
-  .section-bar{ padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px; }
-  .section-btn{ font-size:16px; flex:1; min-width:0; }
-  .section-btn .ic{ display:none; }
-  .icon-btn.compact{ gap:0; }
-  .icon-btn.compact{ min-width:38px; height:38px; padding:0 10px; }
-  .icon-btn.compact#themeToggleBtn span,.icon-btn.compact#langToggleBtn span{ display:none; }
-  .page{ padding:14px 14px 24px; max-width:640px; }
-  .calc-display{ padding:16px 14px 10px; }
-  .key{ padding:14px 0; font-size:22px; }
-  .key.fn{ font-size:13px; }
-  .bottom-nav{
-    display:flex; position:fixed; inset-inline:0; bottom:0; z-index:60;
-    padding:6px 8px calc(6px + var(--safe-b)); gap:2px;
-    background:color-mix(in srgb,var(--panel) 92%,transparent); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
-    border-top:1px solid var(--border);
-  }
-  .bn-item{
-    flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 2px 6px;
-    border:0; border-radius:12px; background:transparent; color:var(--sub); font:inherit; font-size:10.5px; font-weight:600; cursor:pointer;
-  }
-  .bn-item span{ max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .bn-item svg.i{ width:22px; height:22px; }
-  .bn-item.active{ color:var(--accent); background:var(--panel3); }
-  /* "More" sheet becomes a bottom sheet */
-  .section-overlay{ align-items:flex-end; padding:0; }
-  .section-sheet{ max-width:none; max-height:78vh; border-radius:22px 22px 0 0; border-bottom:0; padding:8px 12px calc(14px + var(--safe-b)); animation:sheetUp .2s ease-out; }
-  @keyframes sheetUp{ from{transform:translateY(24px);opacity:0} to{transform:none;opacity:1} }
-  .sheet-handle{ display:block; width:40px; height:4px; border-radius:4px; background:var(--border); margin:4px auto 12px; }
-  #sheetOptions{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
-  .sheet-option{ padding:13px 12px; font-size:14px; }
-}
-.sheet-option .ic{ display:inline-flex; justify-content:center; color:var(--accent); }
-.sheet-option .ic svg.i{ width:20px; height:20px; }
-@media (max-width:360px){ .bn-item{ font-size:9.5px; } }
-html[data-theme="light"] .key.fn{ color:#00796b; }
-@media (max-width:899.98px){ .history-panel{ border-radius:0; } }
-
 /* ---- icon-only side rail ---- */
 :root{ --rail-w:76px; }
 .rail{ align-items:center; padding:16px 10px 14px; }
@@ -1256,15 +1210,47 @@ html[data-theme="light"] .key.fn{ color:#00796b; }
 .rail-item{ width:52px; height:50px; padding:0; justify-content:center; border-radius:14px; }
 .rail-item span{ display:none; }
 .rail-item svg.i{ width:23px; height:23px; }
-.rail-foot{ justify-content:center; width:100%; padding:12px 0 0; }
-.rail-foot span:not(.dot){ display:none; }
-.install-btn{ color:var(--accent) !important; border-color:var(--accent) !important; }
+.install-btn{ color:var(--accent) !important; }
 .install-btn svg.i{ color:var(--accent) !important; }
+/* ---- left rail: tools on top, actions at the bottom (all screen sizes) ---- */
+.rail{ direction:ltr; min-height:0; overflow:hidden; }
+.rail-nav{ min-height:0; -ms-overflow-style:none; scrollbar-width:none; }
+.rail-nav::-webkit-scrollbar{ display:none; }
+.rail-foot{ display:flex; flex-direction:column; align-items:center; gap:4px; width:100%; padding-top:10px; border-top:1px solid var(--border); flex:0 0 auto; }
+.rail-btn{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  width:52px; min-height:42px; padding:4px 0; border:0; border-radius:12px; background:transparent;
+  color:var(--sub); font:inherit; font-size:9.5px; font-weight:700; cursor:pointer; transition:background .15s,color .15s,transform .1s;
+}
+.rail-btn svg.i{ width:20px; height:20px; color:var(--sub); }
+.rail-btn span{ display:block; line-height:1; }
+.rail-btn:active{ background:var(--panel3); transform:scale(.95); }
+@media (hover:hover){ .rail-btn:hover{ background:var(--panel2); color:var(--text); } }
+/* keep the rail on the LEFT in Arabic too, while the page content stays RTL */
+html[dir="rtl"] .app, html[dir="rtl"] .app[data-page]{ direction:ltr; }
+html[dir="rtl"] .app > .page, html[dir="rtl"] .app > .section-bar{ direction:rtl; }
+@media (max-width:899.98px){
+  :root{ --rail-w:60px; }
+  .rail{ padding:calc(12px + env(safe-area-inset-top,0px)) 5px calc(10px + var(--safe-b)); gap:10px; }
+  .rail-brand{ padding:0 0 6px; }
+  .rail-brand .brand-mark{ width:36px; height:36px; }
+  .rail-item{ width:48px; height:44px; border-radius:12px; }
+  .rail-item svg.i{ width:22px; height:22px; }
+  .rail-btn{ width:48px; min-height:38px; }
+  .section-bar{ padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px; }
+  .section-btn{ font-size:16px; flex:1; min-width:0; }
+  .section-btn .ic{ display:none; }
+  .page{ padding:14px 10px 24px; max-width:640px; }
+  .calc-display{ padding:16px 14px 10px; }
+  .key{ padding:14px 0; font-size:22px; }
+  .key.fn{ font-size:13px; }
+  .history-panel{ border-radius:0; }
+}
 @media (prefers-reduced-motion:reduce){ *{ transition:none !important; animation:none !important; } }
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="m17 3 4 4-4 4M3 7h18M7 21l-4-4 4-4M21 17H3"/></symbol><symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/></symbol><symbol id="i-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-5M12 16V7M17 16v-8"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol><symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9ZM11 3 8 9l4 13 4-13-3-6M2 9h20"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="i-party" viewBox="0 0 24 24"><path d="m5.8 11.3 2 2.1-3.9 8.7 8.7-3.9 2.1 2M5.8 11.3 3.9 21.9M11 5l.01 0M19 5l.01 0M15 9l.01 0M20 13l.01 0"/></symbol></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-sci" viewBox="0 0 24 24"><path d="M3 13h3l3 7L15 4h6"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="m17 3 4 4-4 4M3 7h18M7 21l-4-4 4-4M21 17H3"/></symbol><symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/></symbol><symbol id="i-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-5M12 16V7M17 16v-8"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol><symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9ZM11 3 8 9l4 13 4-13-3-6M2 9h20"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="i-party" viewBox="0 0 24 24"><path d="m5.8 11.3 2 2.1-3.9 8.7 8.7-3.9 2.1 2M5.8 11.3 3.9 21.9M11 5l.01 0M19 5l.01 0M15 9l.01 0M20 13l.01 0"/></symbol></g></svg>
 
 <div class="app" data-page="calcPage">
   <nav class="rail" aria-label="Tools">
@@ -1273,26 +1259,27 @@ html[data-theme="light"] .key.fn{ color:#00796b; }
       <div class="rail-brand-txt"><b class="wordmark">Zi</b><small data-i18n="brandSub">Calculator &amp; Converters</small></div>
     </div>
     <div class="rail-nav" id="railNav"></div>
-    <div class="rail-foot"><span class="dot"></span><span data-i18n="offlineReady">Works offline</span></div>
+    <div class="rail-foot">
+      <button class="rail-btn install-btn" id="installBtn" onclick="installApp()" title="Install app / تثبيت التطبيق" style="display:none"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span>Install</span></button>
+      <button class="rail-btn" onclick="exportHistoryFile()" title="Save history to file" aria-label="Save history"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg></button>
+      <button class="rail-btn" onclick="resetAppData()" title="Reset app data" aria-label="Reset app data"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></button>
+      <button class="rail-btn" id="langToggleBtn" onclick="toggleLanguage()" title="Toggle language / تبديل اللغة"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span id="langLabel">EN</span></button>
+      <button class="rail-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle theme"></button>
+    </div>
   </nav>
 
   <div class="section-bar">
     <div class="topbar-row">
-      <span class="brand-mark mob-only" aria-hidden="true"></span>
       <div class="section-btn" id="sectionBtn">
         <span class="lbl"><span class="ic" id="sectionIcon"></span><span id="sectionLabel">Calculator</span></span>
       </div>
-      <div class="icon-btn compact install-btn" id="installBtn" onclick="installApp()" title="Install app / تثبيت التطبيق" style="display:none"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> <span>Install</span></div>
-      <div class="icon-btn compact" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle theme"></div>
-      <div class="icon-btn compact" id="langToggleBtn" onclick="toggleLanguage()" title="Toggle language / تبديل اللغة"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg> <span id="langLabel">EN</span></div>
-      <div class="icon-btn compact" onclick="resetAppData()" title="Reset app data"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></div>
-      <div class="icon-btn compact" onclick="exportHistoryFile()" title="Save history to file"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg></div>
     </div>
   </div>
 
   <!-- hidden tab list kept for logic compatibility -->
   <div class="tabs" style="display:none;">
-    <div class="tab active" data-page="calcPage" data-icon="calc">Calculator</div>
+    <div class="tab active" data-page="calcPage" data-mode="simple" data-icon="calc">Calculator</div>
+    <div class="tab" data-page="calcPage" data-mode="scientific" data-icon="sci">Scientific</div>
     <div class="tab" data-page="egsalaryPage" data-icon="receipt">Egypt Salary</div>
     <div class="tab" data-page="datePage" data-icon="calendar">Date Tools</div>
     <div class="tab" data-page="convPage" data-icon="swap">Unit Converter</div>
@@ -1303,21 +1290,8 @@ html[data-theme="light"] .key.fn{ color:#00796b; }
     <div class="tab" data-page="electronicsPage" data-icon="zap">Electronics</div>
   </div>
 
-  <div class="section-overlay" id="sectionOverlay" onclick="if(event.target===this) closeSectionSheet()">
-    <div class="section-sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-title" data-i18n="sheetTitle">Choose a tool</div>
-      <div id="sheetOptions"></div>
-    </div>
-  </div>
-
   <!-- ================= CALCULATOR PAGE ================= -->
   <div class="page active" id="calcPage">
-    <select class="tool-select" id="calcModeSelect" onchange="setCalcMode(this.value)">
-      <option value="simple" data-en="Simple" data-ar="عادية">Simple</option>
-      <option value="scientific" data-en="Scientific" data-ar="علمية">Scientific</option>
-    </select>
-
     <div class="calc-angle-row" id="angleRow" style="display:none;">
       <div class="mode-btn active" id="degBtn" onclick="setAngleMode('deg')">DEG</div>
       <div class="mode-btn" id="radBtn" onclick="setAngleMode('rad')">RAD</div>
@@ -3108,7 +3082,6 @@ html[data-theme="light"] .key.fn{ color:#00796b; }
   </div>
 </div>
 
-<nav class="bottom-nav" id="bottomNav" aria-label="Tools"></nav>
 
 <script>
 /* ============ INSTALL BUTTON (only while the app is not installed) ============ */
@@ -3125,37 +3098,23 @@ function installApp(){
 
 /* ============ ICONS / NAV ============ */
 function zIcon(n){ return '<svg class="i" aria-hidden="true"><use href="#i-'+n+'"/></svg>'; }
+function tabKey(t){ return t.dataset.mode ? t.dataset.page+':'+t.dataset.mode : t.dataset.page; }
 function syncNav(){
   var cur = document.querySelector('.tab.active'); if(!cur) return;
-  document.querySelectorAll('[data-nav-page]').forEach(function(b){ b.classList.toggle('active', b.dataset.navPage===cur.dataset.page); });
-  var more = document.getElementById('bnMore');
-  if(more) more.classList.toggle('active', !document.querySelector('.bn-item.active[data-nav-page]'));
+  var k = tabKey(cur);
+  document.querySelectorAll('[data-nav-page]').forEach(function(b){ b.classList.toggle('active', b.dataset.navPage===k); });
 }
-var BN_LABELS = {egsalaryPage:{en:'Salary',ar:'المرتبات'}, convPage:{en:'Units',ar:'الوحدات'}, currencyPage:{en:'Currency',ar:'العملات'}, datePage:{en:'Dates',ar:'التواريخ'}, calcPage:{en:'Calc',ar:'الحاسبة'}};
 function buildNav(){
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var rail = document.getElementById('railNav'), bn = document.getElementById('bottomNav');
-  if(!rail || !bn) return;
-  rail.innerHTML = ''; bn.innerHTML = '';
-  tabs.forEach(function(t,idx){
+  var rail = document.getElementById('railNav');
+  if(!rail) return;
+  rail.innerHTML = '';
+  document.querySelectorAll('.tab').forEach(function(t){
     var b = document.createElement('button');
-    b.className = 'rail-item'; b.dataset.navPage = t.dataset.page; b.title = tabLabel(t); b.setAttribute('aria-label', tabLabel(t));
+    b.className = 'rail-item'; b.dataset.navPage = tabKey(t); b.title = tabLabel(t); b.setAttribute('aria-label', tabLabel(t));
     b.innerHTML = zIcon(t.dataset.icon)+'<span>'+tabLabel(t)+'</span>';
     b.addEventListener('click', function(){ selectTab(t); });
     rail.appendChild(b);
-    if(idx<4){
-      var c = document.createElement('button');
-      c.className = 'bn-item'; c.dataset.navPage = t.dataset.page;
-      c.innerHTML = zIcon(t.dataset.icon)+'<span>'+(BN_LABELS[t.dataset.page]?BN_LABELS[t.dataset.page][appLang]:tabLabel(t))+'</span>';
-      c.addEventListener('click', function(){ selectTab(t); });
-      bn.appendChild(c);
-    }
   });
-  var m = document.createElement('button');
-  m.className = 'bn-item'; m.id = 'bnMore';
-  m.innerHTML = zIcon('grid')+'<span>'+(appLang==='ar'?'المزيد':'More')+'</span>';
-  m.addEventListener('click', openSectionSheet);
-  bn.appendChild(m);
   syncNav();
 }
 
@@ -3187,6 +3146,7 @@ function toggleTheme(){
 let appLang = 'en';
 const TAB_LABELS = {
   calcPage:     {en:'Calculator',      ar:'الآلة الحاسبة'},
+  'calcPage:scientific': {en:'Scientific Calculator', ar:'الآلة الحاسبة العلمية'},
   convPage:     {en:'Unit Converter',  ar:'محول الوحدات'},
   currencyPage: {en:'Currency',        ar:'العملات'},
   datePage:     {en:'Date Tools',      ar:'أدوات التواريخ'},
@@ -3219,23 +3179,11 @@ function renderTabsUI(){
   if(!activeTab) return;
   document.getElementById('sectionIcon').innerHTML = zIcon(activeTab.dataset.icon);
   document.getElementById('sectionLabel').textContent = tabLabel(activeTab);
-  const sheetOptions = document.getElementById('sheetOptions');
-  sheetOptions.innerHTML = '';
-  document.querySelectorAll('.tab').forEach(tab=>{
-    const opt = document.createElement('div');
-    opt.className = 'sheet-option' + (tab.classList.contains('active') ? ' active' : '');
-    opt.dataset.page = tab.dataset.page;
-    opt.innerHTML = `<span class="ic">${zIcon(tab.dataset.icon)}</span><span>${tabLabel(tab)}</span>`;
-    opt.addEventListener('click', ()=>{
-      selectTab(tab);
-      closeSectionSheet();
-    });
-    sheetOptions.appendChild(opt);
-  });
   buildNav();
 }
 function tabLabel(tab){
-  return TAB_LABELS[tab.dataset.page] ? TAB_LABELS[tab.dataset.page][appLang] : tab.textContent;
+  const k = tabKey(tab);
+  return TAB_LABELS[k] ? TAB_LABELS[k][appLang] : (TAB_LABELS[tab.dataset.page] ? TAB_LABELS[tab.dataset.page][appLang] : tab.textContent);
 }
 function applyLanguage(lang){
   appLang = lang;
@@ -3333,30 +3281,23 @@ function selectTab(tab){
   document.getElementById('sectionIcon').innerHTML = zIcon(tab.dataset.icon);
   document.getElementById('sectionLabel').textContent = tabLabel(tab);
 
-  document.querySelectorAll('.sheet-option').forEach(o=>{
-    o.classList.toggle('active', o.dataset.page === tab.dataset.page);
-  });
+  // simple vs scientific are two separate tools that share the calculator page
+  try{ if(tab.dataset.mode && tab.dataset.mode !== calcMode) setCalcMode(tab.dataset.mode); }catch(e){}
   syncNav();
   try{ window.scrollTo(0,0); }catch(e){}
-  try{ localStorage.setItem('calc_lastPage', tab.dataset.page); }catch(e){}
+  try{ localStorage.setItem('calc_lastPage', tabKey(tab)); }catch(e){}
 }
 
 document.querySelectorAll('.tab').forEach(tab=>{
   tab.addEventListener('click', ()=> selectTab(tab));
 });
 
-function openSectionSheet(){
-  document.getElementById('sectionOverlay').classList.add('open');
-}
-function closeSectionSheet(){
-  document.getElementById('sectionOverlay').classList.remove('open');
-}
-
 (function restoreLastTab(){
   try{
-    const lastPage = localStorage.getItem('calc_lastPage');
-    if(lastPage){
-      const tab = document.querySelector(`.tab[data-page="${lastPage}"]`);
+    const last = localStorage.getItem('calc_lastPage');
+    if(last){
+      const tab = Array.prototype.find.call(document.querySelectorAll('.tab'), t=> tabKey(t)===last)
+               || Array.prototype.find.call(document.querySelectorAll('.tab'), t=> t.dataset.page===last);
       if(tab) selectTab(tab);
     }
   }catch(e){}
@@ -3374,14 +3315,13 @@ let justCalculated = false;
 
 function setCalcMode(m){
   calcMode = m;
-  document.getElementById('calcModeSelect').value = m;
   document.getElementById('simpleKeys').style.display = m==='simple' ? 'grid' : 'none';
   document.getElementById('sciKeys').style.display = m==='scientific' ? 'grid' : 'none';
   document.getElementById('angleRow').style.display = m==='scientific' ? 'flex' : 'none';
   document.getElementById('calcHint').style.display = m==='scientific' ? 'flex' : 'none';
   clearAll();
 }
-setCalcMode('simple');
+setCalcMode((document.querySelector('.tab.active')||{dataset:{}}).dataset.mode || 'simple');
 
 function setAngleMode(m){
   angleMode = m;

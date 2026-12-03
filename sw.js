@@ -1,4 +1,4 @@
-const CACHE = 'zi-calc-v3';
+const CACHE = 'zi-calc-v4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './/icon-192.png', './/icon-512.png', './/maskable-512.png'];
 
 self.addEventListener('install', e => {
